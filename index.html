@@ -19,10 +19,10 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
 
   <!-- Inline Dynamic PWA Manifest & Icon Generator (Single-File PWA) -->
-  <link id="pwa-manifest" rel="manifest" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" />
+<link rel="manifest" href="./manifest.json"> 
   <script>
-    (function setupSingleFilePwa() {
+   (function setupSingleFilePwa() {
+  return;
       function makeIconDataUrl(size) {
         try {
           const c = document.createElement('canvas');
@@ -2272,7 +2272,13 @@ window.addEventListener('DOMContentLoaded', () => {
   renderTasks();
   renderSafetyGuide();
 });
+ <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
 </script>
+</body>
+</html> 
 </body>
 </html>
 ```
