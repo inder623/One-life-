@@ -1,0 +1,2283 @@
+Here is **ONE complete, self-contained `index.html` file** ready to upload directly to **GitHub Pages** (`https://<username>.github.io/<repo>/`).
+
+It includes **all 11 features** (including Age Calculator, all 27 Hindi Application templates, crisp Hindi Devanagari A4 PDF export via Canvas + jsPDF CDN, WebRTC-ready Camera Video Call UI, GPS Emergency SOS, 46-language Translator with Voice, Image Resizer, Task/Notes, Safety Guide, and Media Share) plus an inline **PWA Manifest & Install Banner**.
+
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#008069" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="ONE LIFE v5.0 — All-in-one Safety, Productivity & Utility PWA for India (Hindi + English)" />
+  <title>ONE LIFE v5.0 — Safety & Utility App</title>
+
+  <!-- Google Fonts for crisp Devanagari (Hindi) + Latin rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- jsPDF CDN (used with Canvas rendering for 100% accurate Hindi Devanagari PDFs) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+
+  <!-- Inline Dynamic PWA Manifest & Icon Generator (Single-File PWA) -->
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" />
+  <script>
+    (function setupSingleFilePwa() {
+      function makeIconDataUrl(size) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = size; c.height = size;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#008069';
+          const r = size * 0.22;
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.arcTo(size, 0, size, size, r);
+          ctx.arcTo(size, size, 0, size, r);
+          ctx.arcTo(0, size, 0, 0, r);
+          ctx.arcTo(0, 0, size, 0, r);
+          ctx.closePath();
+          ctx.fill();
+
+          // Shield / Heart emblem
+          ctx.fillStyle = '#25D366';
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `bold ${Math.round(size * 0.26)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('OL5', size / 2, size / 2 + size * 0.02);
+          return c.toDataURL('image/png');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      const icon192 = makeIconDataUrl(192);
+      const icon512 = makeIconDataUrl(512);
+      if (icon192) document.getElementById('pwa-apple-icon').href = icon192;
+
+      const manifest = {
+        name: 'ONE LIFE v5.0',
+        short_name: 'OneLife v5',
+        description: 'All-in-one Indian Safety, Productivity & Utility App (Hindi + English)',
+        start_url: location.href,
+        scope: './',
+        display: 'standalone',
+        background_color: '#F6F8F7',
+        theme_color: '#008069',
+        orientation: 'portrait',
+        icons: [
+          ...(icon192 ? [{ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }] : []),
+          ...(icon512 ? [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] : [])
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --primary: #008069;
+      --primary-dark: #005c4b;
+      --primary-light: #e6f4f1;
+      --secondary: #128c7e;
+      --accent: #25d366;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #1b2421;
+      --text-muted: #5a6b65;
+      --border: #dce5e2;
+      --danger: #d32f2f;
+      --danger-bg: #ffebee;
+      --safe: #1b873f;
+      --safe-bg: #e8f5e9;
+      --warn: #ed6c02;
+      --warn-bg: #fff4e5;
+      --shadow: 0 2px 10px rgba(0, 40, 30, 0.07);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 78px;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-back {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-back.visible {
+      display: flex;
+    }
+
+    .topbar-titles h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .topbar-titles p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      opacity: 0.88;
+    }
+
+    .topbar-install {
+      margin-left: auto;
+      background: var(--accent);
+      color: #00382e;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      border: 1px solid rgba(0, 128, 105, 0.06);
+    }
+
+    .card-warn {
+      background: var(--warn-bg);
+      border-color: rgba(237, 108, 2, 0.25);
+    }
+
+    .card-danger {
+      background: var(--danger-bg);
+      border-color: rgba(211, 47, 47, 0.25);
+    }
+
+    .card-safe {
+      background: var(--safe-bg);
+      border-color: rgba(27, 135, 63, 0.25);
+    }
+
+    .card-primary-soft {
+      background: var(--primary-light);
+    }
+
+    h2.sec-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .row > * {
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-soft {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid rgba(0, 128, 105, 0.2);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Home Grid */
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 128, 105, 0.28);
+    }
+
+    .hero-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #00382e;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .tile {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: transform 0.12s;
+    }
+
+    .tile:active {
+      transform: scale(0.97);
+    }
+
+    .tile-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .tile-hi {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .tile-en {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .tile-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 640px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px 8px;
+      z-index: 45;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-family: inherit;
+    }
+
+    .nav-item .nav-ic {
+      font-size: 1.22rem;
+      padding: 2px 12px;
+      border-radius: 14px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item.active .nav-ic {
+      background: var(--primary-light);
+    }
+
+    /* Big SOS Button */
+    .sos-circle {
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff5252, #c62828);
+      border: 6px solid rgba(211, 47, 47, 0.25);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(211, 47, 47, 0.35);
+      animation: pulseSos 2s infinite;
+    }
+
+    @keyframes pulseSos {
+      0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.45); }
+      70% { box-shadow: 0 0 0 18px rgba(211, 47, 47, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+    }
+
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .helpline-btn {
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      font-weight: 700;
+    }
+
+    /* Preview Boxes */
+    .img-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .img-box {
+      text-align: center;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Task Item */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* WhatsApp Video Call Fullscreen Overlay */
+    .videocall-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0b141a;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .videocall-overlay.open {
+      display: flex;
+    }
+
+    .vc-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #0b141a;
+    }
+
+    .vc-video.mirror {
+      transform: scaleX(-1);
+    }
+
+    .vc-top {
+      position: relative;
+      z-index: 2;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+      color: #fff;
+    }
+
+    .vc-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vc-controls {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+    }
+
+    .vc-round-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .vc-round-btn.muted {
+      background: var(--danger);
+    }
+
+    .vc-call-btn {
+      height: 56px;
+      padding: 0 26px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b2421;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .age-stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .age-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    /* Print Fallback Area */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      .app-shell, .videocall-overlay, .toast { display: none !important; }
+      #printArea {
+        display: block !important;
+        padding: 24px;
+        font-family: 'Noto Sans Devanagari', sans-serif;
+        white-space: pre-wrap;
+        color: #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button id="btnBack" class="topbar-back" aria-label="Back" onclick="goHome()">←</button>
+    <div class="topbar-titles">
+      <h1 id="topTitle">ONE LIFE v5.0</h1>
+      <p id="topSubtitle">सुरक्षा, उत्पादकता और उपयोगिता ऐप • Safety & Utility</p>
+    </div>
+    <button id="btnInstallPwa" class="topbar-install" onclick="promptInstallPwa()">📲 Install</button>
+  </header>
+
+  <main class="main-content">
+
+    <!-- 1. HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-card" onclick="navigate('sms')">
+        <div class="hero-icon">🛡️</div>
+        <div>
+          <span class="hero-badge">MAIN FEATURE • मुख्य सुरक्षा</span>
+          <div style="font-size:1.15rem;font-weight:800;">SMS फेक मैसेज डिटेक्टर</div>
+          <div style="font-size:0.82rem;opacity:0.92;">Fake SMS, Fraud Link, Lottery & OTP Scam Detector →</div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="tile" onclick="navigate('resizer')">
+          <div class="tile-icon" style="background:#e0f2f1;color:#00796b;">🖼️</div>
+          <div class="tile-hi">इमेज रीसाइज़र</div>
+          <div class="tile-en">Image Resizer</div>
+          <div class="tile-sub">Pixels & KB Compress</div>
+        </div>
+
+        <div class="tile" onclick="openVideoCall()">
+          <div class="tile-icon" style="background:#e0f7f4;color:#128c7e;">📹</div>
+          <div class="tile-hi">वीडियो कॉल UI</div>
+          <div class="tile-en">Video Call</div>
+          <div class="tile-sub">WhatsApp P2P Preview</div>
+        </div>
+
+        <div class="tile" onclick="navigate('sos')">
+          <div class="tile-icon" style="background:#ffebee;color:#d32f2f;">🆘</div>
+          <div class="tile-hi">इमरजेंसी SOS</div>
+          <div class="tile-en">Emergency SOS</div>
+          <div class="tile-sub">GPS + 112/108/1098</div>
+        </div>
+
+        <div class="tile" onclick="navigate('translate')">
+          <div class="tile-icon" style="background:#e3f2fd;color:#1976d2;">🌐</div>
+          <div class="tile-hi">अनुवादक (45+)</div>
+          <div class="tile-en">Translator</div>
+          <div class="tile-sub">Voice & Auto-Detect</div>
+        </div>
+
+        <div class="tile" onclick="navigate('age')">
+          <div class="tile-icon" style="background:#f3e5f5;color:#7b1fa2;">🎂</div>
+          <div class="tile-hi">उम्र कैलकुलेटर</div>
+          <div class="tile-en">Age Calculator</div>
+          <div class="tile-sub">Exact Y/M/D & Days</div>
+        </div>
+
+        <div class="tile" onclick="navigate('appwriter')">
+          <div class="tile-icon" style="background:#fff3e0;color:#e65100;">📝</div>
+          <div class="tile-hi">प्रार्थना पत्र (27)</div>
+          <div class="tile-en">App Writer</div>
+          <div class="tile-sub">Hindi Templates + PDF</div>
+        </div>
+
+        <div class="tile" onclick="navigate('writer')">
+          <div class="tile-icon" style="background:#e8f5e9;color:#2e7d32;">📄</div>
+          <div class="tile-hi">लेखन व PDF</div>
+          <div class="tile-en">Writer & PDF</div>
+          <div class="tile-sub">Write & Export PDF</div>
+        </div>
+
+        <div class="tile" onclick="navigate('tasks')">
+          <div class="tile-icon" style="background:#e0f7fa;color:#00838f;">✅</div>
+          <div class="tile-hi">कार्य व नोट्स</div>
+          <div class="tile-en">Task / Note</div>
+          <div class="tile-sub">Offline Checklist</div>
+        </div>
+
+        <div class="tile" onclick="navigate('safety')">
+          <div class="tile-icon" style="background:#fce4ec;color:#c2185b;">🔒</div>
+          <div class="tile-hi">सुरक्षा गाइड</div>
+          <div class="tile-en">Safety Guide</div>
+          <div class="tile-sub">Cyber, Women, Child</div>
+        </div>
+
+        <div class="tile" onclick="navigate('mediashare')">
+          <div class="tile-icon" style="background:#eceff1;color:#455a64;">📤</div>
+          <div class="tile-hi">मीडिया शेयर</div>
+          <div class="tile-en">Photo/Video Share</div>
+          <div class="tile-sub">Quick Share Sheet</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SMS FAKE MESSAGE DETECTOR -->
+    <section id="screen-sms" class="screen">
+      <div class="card">
+        <h2 class="sec-title">संदिग्ध SMS या WhatsApp मैसेज यहाँ पेस्ट करें:</h2>
+        <textarea id="smsInput" rows="5" placeholder="उदाहरण: Congratulations! You won ₹25 Lakh lottery. Click bit.ly/claim-now and share OTP..."></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-outline" onclick="pasteSms()">📋 Paste</button>
+          <button class="btn btn-outline" onclick="clearSms()">🗑️ Clear</button>
+        </div>
+        <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="analyzeSmsInput()">🛡️ मैसेज जांचें / Analyze SMS</button>
+
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--text-muted);font-weight:600;">टेस्ट सैंपल (Quick Test):</div>
+        <div class="chips">
+          <button class="chip" onclick="loadSampleSms('bank')">Fake Bank KYC</button>
+          <button class="chip" onclick="loadSampleSms('lottery')">Lottery Scam</button>
+          <button class="chip" onclick="loadSampleSms('safe')">Safe SMS</button>
+        </div>
+      </div>
+
+      <div id="smsResultCard" class="card" style="display:none;"></div>
+
+      <div class="card card-warn">
+        <h2 class="sec-title" style="color:#8a3e00;">⚠️ महत्वपूर्ण सुरक्षा सुझाव (Safety Tips)</h2>
+        <div style="font-size:0.9rem;display:grid;gap:6px;">
+          <div>• <strong>कभी OTP शेयर न करें</strong> (Never share OTP, PIN, or CVV)</div>
+          <div>• <strong>अनजान लिंक पर क्लिक न करें</strong> (Do not click unknown/shortened links)</div>
+          <div>• <strong>साइबर फ्रॉड पर 1930 पर कॉल करें</strong> (Call 1930 immediately)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. IMAGE RESIZER -->
+    <section id="screen-resizer" class="screen">
+      <div class="card">
+        <h2 class="sec-title">1. फोटो चुनें (Pick Image or Camera)</h2>
+        <div class="row">
+          <label class="btn btn-primary" style="cursor:pointer;">
+            🖼️ Gallery
+            <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event)" />
+          </label>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            📷 Camera
+            <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleImageUpload(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div id="resizerControls" style="display:none;">
+        <div class="card">
+          <h2 class="sec-title">2. आकार और गुणवत्ता (Size & Quality)</h2>
+          <label class="field-label">प्रीसेट साइज (Presets):</label>
+          <div class="chips" style="margin-bottom:12px;">
+            <button class="chip" onclick="applyPresetSize(192,192)">192x192</button>
+            <button class="chip" onclick="applyPresetSize(512,512)">512x512</button>
+            <button class="chip" onclick="applyPresetSize(1024,1024)">1024x1024</button>
+            <button class="chip" onclick="applyPresetSize(1920,1080)">1080p</button>
+          </div>
+
+          <div class="row">
+            <div>
+              <label class="field-label">Width (px)</label>
+              <input type="number" id="resizeWidth" min="16" max="4096" oninput="onWidthChanged()" />
+            </div>
+            <div>
+              <label class="field-label">Height (px)</label>
+              <input type="number" id="resizeHeight" min="16" max="4096" oninput="onHeightChanged()" />
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <span>अनुपात बनाए रखें (Maintain Aspect Ratio)</span>
+            <input type="checkbox" id="keepAspect" checked style="width:20px;height:20px;accent-color:var(--primary);" />
+          </div>
+
+          <label class="field-label">कम्प्रेस क्वालिटी (Quality): <span id="qualityVal">80</span>%</label>
+          <input type="range" id="qualitySlider" min="10" max="100" value="80" style="width:100%;accent-color:var(--primary);" oninput="document.getElementById('qualityVal').textContent=this.value" />
+
+          <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="processImageResize()">🎛️ रीसाइज करें / Apply Resize & Compress</button>
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title">3. प्रीव्यू (Before vs After)</h2>
+          <div class="img-compare">
+            <div class="img-box">
+              <strong>Before (मूल)</strong>
+              <img id="imgBeforePreview" alt="Before" />
+              <div id="imgBeforeMeta" style="font-size:0.78rem;margin-top:6px;color:var(--text-muted);"></div>
+            </div>
+            <div class="img-box">
+              <strong style="color:var(--primary);">After (नया)</strong>
+              <img id="imgAfterPreview" alt="After" />
+              <div id="imgAfterMeta" style="font-size:0.78rem;margin-top:6px;font-weight:700;color:var(--primary);"></div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="downloadResizedImage()">💾 Save / Download</button>
+            <button class="btn btn-wa" onclick="shareResizedImage()">📤 Share</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EMERGENCY SOS -->
+    <section id="screen-sos" class="screen">
+      <div class="card card-danger" style="text-align:center;">
+        <button class="sos-circle" onclick="triggerSosAlert()">
+          <span style="font-size:32px;">⚠️</span>
+          <span style="font-size:30px;font-weight:800;line-height:1;">SOS</span>
+          <span style="font-size:13px;margin-top:4px;">मदद भेजें</span>
+        </button>
+        <p style="font-size:0.86rem;color:var(--danger);margin:6px 0;">बटन दबाने पर GPS लोकेशन के साथ WhatsApp/SMS शेयर विकल्प खुलेगा।</p>
+        <div id="sosStatusBox" style="display:none;margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">तत्काल हेल्पलाइन नंबर (Click to Call)</h2>
+        <div class="helpline-grid">
+          <a href="tel:112" class="helpline-btn" style="background:#d32f2f;">📞 112<br><small style="font-weight:500;">पुलिस / इमरजेंसी</small></a>
+          <a href="tel:108" class="helpline-btn" style="background:#008069;">📞 108<br><small style="font-weight:500;">एम्बुलेंस (Ambulance)</small></a>
+          <a href="tel:101" class="helpline-btn" style="background:#e65100;">📞 101<br><small style="font-weight:500;">फायर ब्रिगेड (Fire)</small></a>
+          <a href="tel:1098" class="helpline-btn" style="background:#6a1b9a;">📞 1098<br><small style="font-weight:500;">चाइल्ड हेल्पलाइन</small></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">परिवार के 2 इमरजेंसी नंबर सेव करें</h2>
+        <label class="field-label">सदस्य 1 का नाम (Family 1 Name)</label>
+        <input type="text" id="sosName1" placeholder="उदा. पापा / माँ" />
+        <label class="field-label" style="margin-top:8px;">मोबाइल नंबर 1 (Phone 1)</label>
+        <input type="tel" id="sosPhone1" placeholder="+91 98XXXXXXXX" />
+
+        <label class="field-label" style="margin-top:12px;">सदस्य 2 का नाम (Family 2 Name)</label>
+        <input type="text" id="sosName2" placeholder="उदा. भाई / दोस्त" />
+        <label class="field-label" style="margin-top:8px;">मोबाइल नंबर 2 (Phone 2)</label>
+        <input type="tel" id="sosPhone2" placeholder="+91 98XXXXXXXX" />
+
+        <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveSosContacts()">💾 नंबर सेव करें (Save Contacts)</button>
+      </div>
+    </section>
+
+    <!-- 5. TRANSLATOR (45+ Languages) -->
+    <section id="screen-translate" class="screen">
+      <div class="card">
+        <div class="row">
+          <div>
+            <label class="field-label">From (स्रोत)</label>
+            <select id="transSource"></select>
+          </div>
+          <button class="btn btn-soft" style="flex:0 0 46px;margin-top:20px;" onclick="swapLanguages()" title="Swap">⇄</button>
+          <div>
+            <label class="field-label">To (अनुवाद)</label>
+            <select id="transTarget"></select>
+          </div>
+        </div>
+
+        <label class="field-label" style="margin-top:12px;">टेक्स्ट लिखें (Enter Text)</label>
+        <textarea id="transInput" rows="4" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें..."></textarea>
+
+        <button id="btnTranslate" class="btn btn-primary btn-block" style="margin-top:12px;" onclick="runTranslation()">🌐 अनुवाद करें / Translate</button>
+      </div>
+
+      <div id="transResultCard" class="card card-primary-soft" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="transResultLang">अनुवाद परिणाम:</strong>
+          <small id="transDetected" style="color:var(--primary);font-weight:700;"></small>
+        </div>
+        <p id="transOutput" style="font-size:1.05rem;margin:10px 0 14px;white-space:pre-wrap;"></p>
+        <div class="row">
+          <button class="btn btn-outline" onclick="copyTextValue(document.getElementById('transOutput').textContent)">📋 Copy</button>
+          <button class="btn btn-primary" onclick="speakTranslatedText()">🔊 Speak</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AGE CALCULATOR -->
+    <section id="screen-age" class="screen">
+      <div class="card">
+        <h2 class="sec-title">जन्मतिथि चुनें (Date of Birth)</h2>
+        <label class="field-label">जन्म तिथि (DOB)</label>
+        <input type="date" id="dobInput" value="2000-01-01" onchange="calculateAgeNow()" />
+        <label class="field-label" style="margin-top:10px;">किस तारीख तक गणना करें (Target Date)</label>
+        <input type="date" id="ageTargetInput" onchange="calculateAgeNow()" />
+        <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="calculateAgeNow()">🎂 उम्र निकालें / Calculate Age</button>
+      </div>
+
+      <div id="ageResultCard" class="card card-primary-soft">
+        <h2 class="sec-title">आपकी सटीक उम्र (Exact Age):</h2>
+        <div class="age-stats">
+          <div><span id="ageYears" class="age-num">0</span><small>साल (Years)</small></div>
+          <div><span id="ageMonths" class="age-num">0</span><small>माह (Months)</small></div>
+          <div><span id="ageDays" class="age-num">0</span><small>दिन (Days)</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">विस्तृत जानकारी (Summary)</h2>
+        <div id="ageSummaryList" style="display:grid;gap:8px;font-size:0.94rem;"></div>
+      </div>
+    </section>
+
+    <!-- 7. APPLICATION WRITER (27 Hindi Templates + PDF) -->
+    <section id="screen-appwriter" class="screen">
+      <div class="card">
+        <h2 class="sec-title">प्रार्थना पत्र टेम्पलेट चुनें (27 Hindi Templates)</h2>
+        <select id="appTemplateSelect" onchange="onTemplateSelected()"></select>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">पत्र संपादित करें (Edit Letter Details)</h2>
+        <label class="field-label">सेवा में (To)</label>
+        <textarea id="appTo" rows="2"></textarea>
+
+        <label class="field-label" style="margin-top:10px;">विषय (Subject)</label>
+        <textarea id="appSubject" rows="2"></textarea>
+
+        <label class="field-label" style="margin-top:10px;">मुख्य पत्र (Body Text)</label>
+        <textarea id="appBody" rows="10"></textarea>
+
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="exportAppWriterPdf(false)">📄 Download PDF</button>
+          <button class="btn btn-wa" onclick="exportAppWriterPdf(true)">📤 Share PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WRITER & PDF -->
+    <section id="screen-writer" class="screen">
+      <div class="card">
+        <h2 class="sec-title">लेखन व PDF (Writer & PDF)</h2>
+        <label class="field-label">शीर्षक (Document Title)</label>
+        <input type="text" id="writerTitle" placeholder="अपना शीर्षक लिखें..." />
+
+        <label class="field-label" style="margin-top:10px;">विषय-वस्तु (Content)</label>
+        <textarea id="writerContent" rows="10" placeholder="यहाँ अपना लेख, नोट या दस्तावेज लिखें..."></textarea>
+
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-outline" onclick="toggleWriterPreview()">👁️ Preview</button>
+          <button class="btn btn-primary" onclick="exportWriterPdf(false)">📄 Export PDF</button>
+        </div>
+        <button class="btn btn-wa btn-block" style="margin-top:10px;" onclick="exportWriterPdf(true)">📤 Share PDF</button>
+      </div>
+
+      <div id="writerPreviewCard" class="card" style="display:none;">
+        <small style="color:var(--primary);font-weight:700;">प्रीव्यू (Document Preview)</small>
+        <h2 id="writerPreviewTitle" style="margin:6px 0 10px;"></h2>
+        <hr style="border:none;border-top:1px solid var(--border);" />
+        <div id="writerPreviewBody" style="white-space:pre-wrap;margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- 9. TASK / NOTE -->
+    <section id="screen-tasks" class="screen">
+      <div class="card">
+        <h2 class="sec-title">नया कार्य या नोट जोड़ें (Add Task / Note)</h2>
+        <label class="field-label">शीर्षक (Title)</label>
+        <input type="text" id="taskTitle" placeholder="जैसे: बिजली बिल जमा करना है" />
+
+        <label class="field-label" style="margin-top:8px;">विवरण (Optional Note)</label>
+        <textarea id="taskDesc" rows="2" placeholder="अतिरिक्त जानकारी..."></textarea>
+
+        <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="addNewTask()">➕ जोड़ें / Add Task</button>
+      </div>
+
+      <div id="tasksContainer"></div>
+    </section>
+
+    <!-- 10. SAFETY GUIDE -->
+    <section id="screen-safety" class="screen">
+      <div id="safetyGuideList"></div>
+    </section>
+
+    <!-- 11. PHOTO / VIDEO SHARE -->
+    <section id="screen-mediashare" class="screen">
+      <div class="card">
+        <h2 class="sec-title">मीडिया चुनें (Select Photo or Video)</h2>
+        <div class="row">
+          <label class="btn btn-primary" style="cursor:pointer;">
+            🖼️ Pick Photo
+            <input type="file" accept="image/*" style="display:none;" onchange="handleMediaSharePick(event)" />
+          </label>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            🎬 Pick Video
+            <input type="file" accept="video/*" style="display:none;" onchange="handleMediaSharePick(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div id="mediaShareCard" class="card card-primary-soft" style="display:none;">
+        <h2 class="sec-title">चयनित फाइल (Selected Media)</h2>
+        <div id="mediaSharePreviewBox" style="margin-bottom:10px;"></div>
+        <div id="mediaShareMeta" style="font-size:0.88rem;margin-bottom:12px;"></div>
+        <div class="row">
+          <button class="btn btn-wa" onclick="sharePickedMedia()">📤 Share (WhatsApp / Apps)</button>
+          <button class="btn btn-outline" onclick="downloadPickedMedia()">💾 Save</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation (Exact 5 Tabs) -->
+  <nav id="bottomNav" class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="navigate('home')"><span class="nav-ic">🏠</span><span>Home</span></button>
+    <button class="nav-item" data-tab="sos" onclick="navigate('sos')"><span class="nav-ic">🆘</span><span>SOS</span></button>
+    <button class="nav-item" data-tab="translate" onclick="navigate('translate')"><span class="nav-ic">🌐</span><span>Translate</span></button>
+    <button class="nav-item" data-tab="appwriter" onclick="navigate('appwriter')"><span class="nav-ic">📝</span><span>App Writer</span></button>
+    <button class="nav-item" data-tab="tasks" onclick="navigate('tasks')"><span class="nav-ic">✅</span><span>Task</span></button>
+  </nav>
+</div>
+
+<!-- WHATSAPP-STYLE VIDEO CALL UI OVERLAY -->
+<div id="videoCallOverlay" class="videocall-overlay">
+  <video id="vcLocalVideo" class="vc-video mirror" autoplay playsinline muted></video>
+
+  <div class="vc-top">
+    <button class="vc-round-btn" style="width:42px;height:42px;font-size:18px;" onclick="closeVideoCall()">←</button>
+    <div>
+      <div id="vcContactName" style="font-weight:700;font-size:1.05rem;">One Life Video Call</div>
+      <div id="vcStatusBadge" style="font-size:0.78rem;background:rgba(0,0,0,0.55);padding:3px 10px;border-radius:10px;display:inline-block;margin-top:2px;">
+        Ready • Local Camera Preview (WebRTC Ready)
+      </div>
+    </div>
+  </div>
+
+  <div id="vcNoCamNotice" style="position:relative;z-index:2;text-align:center;color:#fff;padding:24px;display:none;">
+    <div style="font-size:46px;">📹</div>
+    <p id="vcNoCamMsg">वीडियो कॉल के लिए कैमरा और माइक अनुमति दें।</p>
+    <button class="btn btn-primary" onclick="startLocalCameraStream()">Grant Camera & Mic</button>
+  </div>
+
+  <div class="vc-bottom">
+    <div id="vcDialRow" class="row">
+      <input type="tel" id="vcPhoneInput" placeholder="फोन नंबर दर्ज करें / Enter number" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.35);" oninput="updateVcLabel()" />
+      <button class="btn btn-outline" style="flex:0 0 auto;background:transparent;color:#fff;border-color:rgba(255,255,255,0.5);" onclick="pickPhoneContact()" title="Contacts">📒</button>
+    </div>
+    <div class="vc-controls">
+      <button class="vc-round-btn" onclick="switchVcCamera()" title="Switch Camera">🔄</button>
+      <button id="vcMainActionBtn" class="vc-call-btn" style="background:#25D366;" onclick="toggleVideoCallState()">📞 Call</button>
+      <button id="vcMuteBtn" class="vc-round-btn" onclick="toggleVcMute()" title="Mute Mic">🎙️</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="printArea"></div>
+
+<script>
+/* =========================================================
+   ONE LIFE v5.0 — Core State, Navigation & PWA Install
+   ========================================================= */
+let currentScreen = 'home';
+const rootTabs = ['home', 'sos', 'translate', 'appwriter', 'tasks'];
+const screenMeta = {
+  home: ['ONE LIFE v5.0', 'सुरक्षा, उत्पादकता और उपयोगिता ऐप • Safety & Utility'],
+  sms: ['SMS फेक मैसेज डिटेक्टर', 'Fake SMS & Scam Link Analyzer'],
+  resizer: ['इमेज रीसाइज़र (Image Resizer)', 'Resize Pixels & Compress KB'],
+  sos: ['इमरजेंसी SOS (Emergency)', 'GPS Location Alert & India Helplines'],
+  translate: ['अनुवादक (Translator)', '45+ Languages • Auto-Detect & Voice'],
+  age: ['उम्र कैलकुलेटर (Age Calculator)', 'Exact Years, Months, Days & Total Days'],
+  appwriter: ['प्रार्थना पत्र (Application Writer)', '27 Hindi Templates + PDF Export'],
+  writer: ['लेखन व PDF (Writer & PDF)', 'Write Notes/Articles, Preview & PDF'],
+  tasks: ['कार्य व नोट्स (Task / Note)', 'Offline Persistent Tasks & Notes'],
+  safety: ['सुरक्षा गाइड (Safety Guide)', 'Cyber Fraud, Women, Child & OTP Safety'],
+  mediashare: ['फोटो / वीडियो शेयर (Media Share)', 'Share Photo or Video via Apps']
+};
+
+function navigate(screenId) {
+  currentScreen = screenId;
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('screen-' + screenId);
+  if (target) target.classList.add('active');
+
+  const [title, sub] = screenMeta[screenId] || screenMeta.home;
+  document.getElementById('topTitle').textContent = title;
+  document.getElementById('topSubtitle').textContent = sub;
+
+  const isRoot = rootTabs.includes(screenId);
+  document.getElementById('btnBack').classList.toggle('visible', !isRoot);
+  document.getElementById('bottomNav').style.display = isRoot ? 'flex' : 'none';
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === screenId);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  navigate('home');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+function copyTextValue(text) {
+  if (!text) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('कॉपी किया गया / Copied!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('कॉपी किया गया / Copied!');
+  }
+}
+
+function shareTextUniversal(text, preferWhatsApp = false) {
+  if (preferWhatsApp) {
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    return;
+  }
+  if (navigator.share) {
+    navigator.share({ text }).catch(() => {
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    });
+  } else {
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  }
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById('btnInstallPwa').style.display = 'inline-block';
+});
+
+function promptInstallPwa() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.finally(() => {
+      deferredInstallPrompt = null;
+      document.getElementById('btnInstallPwa').style.display = 'none';
+    });
+  } else {
+    showToast('ब्राउज़र मेन्यू से "Add to Home Screen" चुनें।');
+  }
+}
+
+/* =========================================================
+   1. SMS FAKE MESSAGE DETECTOR
+   ========================================================= */
+let lastSmsSummary = '';
+
+function loadSampleSms(type) {
+  const input = document.getElementById('smsInput');
+  if (type === 'bank') {
+    input.value = 'URGENT! Your SBI account will be blocked today. Update KYC immediately at http://bit.ly/sbi-kyc-99 and share OTP.';
+  } else if (type === 'lottery') {
+    input.value = 'CONGRATULATIONS!! You WON ₹50,00,000 KBC Lottery prize! Pay processing fee Rs.2500 urgently!';
+  } else {
+    input.value = 'Your electricity bill for March is Rs. 1,240. Paid on 12 Mar. Thank you.';
+  }
+  analyzeSmsInput();
+}
+
+async function pasteSms() {
+  try {
+    const txt = await navigator.clipboard.readText();
+    document.getElementById('smsInput').value = txt;
+    analyzeSmsInput();
+  } catch (e) {
+    showToast('क्लिपबोर्ड एक्सेस नहीं मिला, कृपया बॉक्स में पेस्ट करें।');
+  }
+}
+
+function clearSms() {
+  document.getElementById('smsInput').value = '';
+  document.getElementById('smsResultCard').style.display = 'none';
+}
+
+function analyzeSmsInput() {
+  const raw = document.getElementById('smsInput').value.trim();
+  if (!raw) {
+    showToast('कृपया पहले कोई SMS या मैसेज लिखें।');
+    return;
+  }
+
+  const lower = raw.toLowerCase();
+  const reasons = [];
+  let score = 0;
+
+  const lotteryWords = ['lottery','prize','winner','won','jackpot','kbc','crorepati','lucky draw','congratulations you won','claim your reward','लॉटरी','इनाम','विजेता','जीता','करोड़','बधाई हो'];
+  const urgentWords = ['urgent','immediately','account blocked','account suspended','will be blocked','kyc update','update kyc','pan update','electricity disconnect','power will be cut','bijli bill','pay immediately','send money','processing fee','tax fee','तुरंत','खाता बंद','केवाईसी','पैसे भेजें','बिजली कट'];
+  const otpWords = ['share otp','send otp','tell otp','give otp','forward otp','verify otp','share pin','cvv','atm pin','mpin','ओटीपी बताएं','ओटीपी शेयर','पिन बताएं'];
+  const shortUrls = ['bit.ly','tinyurl.com','t.co/','goo.gl','rb.gy','is.gd','cutt.ly','ow.ly','shorturl','tiny.cc','clk.im','rebrand.ly'];
+  const badDomains = ['.xyz','.top','.tk','.ml','.ga','.cf','.apk','ngrok'];
+  const banks = ['sbi','hdfc','icici','axis bank','pnb','paytm','phonepe','gpay','rbi','income tax','trai','uidai','aadhaar','epfo'];
+  const offers = ['100% free','free iphone','double money','earn 5000 daily','work from home','instant loan','no documents','0% interest','guaranteed profit','मुफ्त','पैसा डबल','घर बैठे कमाएं'];
+
+  const mLot = lotteryWords.find(w => lower.includes(w));
+  if (mLot) { score += 35; reasons.push(`Prize/lottery word detected (इनाम/लॉटरी शब्द मिला: "${mLot}")`); }
+
+  const mUrg = urgentWords.find(w => lower.includes(w));
+  if (mUrg) { score += 30; reasons.push(`Urgent action / money request found (तुरंत पैसे/खाता बंद करने की धमकी: "${mUrg}")`); }
+
+  const mOtp = otpWords.find(w => lower.includes(w));
+  if (mOtp) { score += 40; reasons.push(`OTP/PIN sharing request detected (OTP या पिन मांगने का प्रयास: "${mOtp}")`); }
+
+  const mShort = shortUrls.find(w => lower.includes(w));
+  if (mShort) { score += 35; reasons.push(`Link contains ${mShort} (संदिग्ध शॉर्ट लिंक मिला)`); }
+
+  const mDom = badDomains.find(w => lower.includes(w));
+  if (mDom) { score += 30; reasons.push(`Suspicious link/file extension found: ${mDom} (असुरक्षित डोमेन/APK फाइल)`); }
+
+  const hasUrl = lower.includes('http://') || lower.includes('https://') || lower.includes('www.');
+  const mBank = banks.find(w => lower.includes(w));
+  if (mBank && (hasUrl || mUrg || lower.includes('click') || lower.includes('call'))) {
+    score += 25;
+    reasons.push(`Suspicious bank/authority impersonation (${mBank.toUpperCase()} के नाम पर फर्जीवाड़ा संभव)`);
+  }
+
+  const mOffer = offers.find(w => lower.includes(w));
+  if (mOffer) { score += 25; reasons.push(`Too-good-to-be-true offer detected (अविश्वसनीय लालच: "${mOffer}")`); }
+
+  const letters = raw.replace(/[^a-zA-Z]/g, '');
+  const uppers = raw.replace(/[^A-Z]/g, '');
+  if (letters.length > 15 && uppers.length / letters.length > 0.55) {
+    score += 15;
+    reasons.push('Grammar/style oddity: Excessive ALL CAPS text (अत्यधिक बड़े अक्षरों का संदिग्ध प्रयोग)');
+  }
+  if (raw.includes('!!!') || raw.includes('???') || raw.includes('$$$') || raw.includes('₹₹')) {
+    score += 15;
+    reasons.push('Grammar/formatting oddity: Unusual punctuation/symbols (असामान्य चिन्ह या वर्तनी)');
+  }
+  if (/(rs\.?|inr|₹|\$)\s?[0-9,]+/.test(lower) && (hasUrl || mLot || mUrg)) {
+    score += 15;
+    reasons.push('Money amount combined with link or urgent claim (पैसे की रकम के साथ लिंक/दावा)');
+  }
+
+  const isSuspicious = score >= 30 || reasons.length >= 2 || Boolean(mOtp);
+  const finalScore = Math.min(score, 100);
+  const banner = isSuspicious ? '⚠️ यह फेक/संदिग्ध मैसेज है' : '✅ यह मैसेज सुरक्षित लगता है';
+  const sub = isSuspicious
+    ? `Suspicious / Scam SMS Detected (Risk: ${finalScore}%)`
+    : 'No major scam patterns found — still verify sender before acting.';
+
+  const displayReasons = reasons.length ? reasons : ['कोई लॉटरी, संदिग्ध शॉर्ट लिंक या OTP मांगने वाला पैटर्न नहीं मिला।'];
+
+  lastSmsSummary = `${banner}\nRisk Score: ${finalScore}%\nMessage:\n"${raw}"\n\nReasons:\n${displayReasons.map(r => '- ' + r).join('\n')}\n\nChecked via ONE LIFE v5.0 — कभी OTP शेयर न करें। साइबर फ्रॉड पर 1930 पर कॉल करें।`;
+
+  const card = document.getElementById('smsResultCard');
+  card.className = 'card ' + (isSuspicious ? 'card-danger' : 'card-safe');
+  card.style.display = 'block';
+  card.innerHTML = `
+    <div style="font-size:1.25rem;font-weight:800;color:${isSuspicious ? 'var(--danger)' : 'var(--safe)'};">${banner}</div>
+    <div style="font-size:0.85rem;font-weight:600;color:${isSuspicious ? 'var(--danger)' : 'var(--safe)'};margin-top:4px;">${sub}</div>
+    <div style="font-weight:700;margin:12px 0 6px;">विस्तृत कारण (Detailed Reasons):</div>
+    <ul style="margin:0;padding-left:18px;font-size:0.88rem;display:grid;gap:4px;">
+      ${displayReasons.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+    </ul>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn btn-outline" onclick="copyTextValue(lastSmsSummary)">📋 Copy Result</button>
+      <button class="btn btn-wa" onclick="shareTextUniversal(lastSmsSummary, true)">📤 WhatsApp</button>
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+/* =========================================================
+   2. IMAGE RESIZER
+   ========================================================= */
+let origImgObj = null;
+let origFileKb = 0;
+let resizedBlob = null;
+let resizedPreviewUrl = null;
+
+function handleImageUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  origFileKb = file.size / 1024;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      origImgObj = img;
+      document.getElementById('resizerControls').style.display = 'block';
+      document.getElementById('imgBeforePreview').src = e.target.result;
+      document.getElementById('imgBeforeMeta').textContent = `${img.width} x ${img.height} px • ${origFileKb.toFixed(1)} KB`;
+      document.getElementById('resizeWidth').value = img.width;
+      document.getElementById('resizeHeight').value = img.height;
+      processImageResize();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function onWidthChanged() {
+  if (!origImgObj || !document.getElementById('keepAspect').checked) return;
+  const w = parseInt(document.getElementById('resizeWidth').value, 10);
+  if (w > 0) {
+    document.getElementById('resizeHeight').value = Math.max(16, Math.round(w * (origImgObj.height / origImgObj.width)));
+  }
+}
+
+function onHeightChanged() {
+  if (!origImgObj || !document.getElementById('keepAspect').checked) return;
+  const h = parseInt(document.getElementById('resizeHeight').value, 10);
+  if (h > 0) {
+    document.getElementById('resizeWidth').value = Math.max(16, Math.round(h * (origImgObj.width / origImgObj.height)));
+  }
+}
+
+function applyPresetSize(w, h) {
+  if (!origImgObj) return;
+  if (document.getElementById('keepAspect').checked) {
+    document.getElementById('resizeWidth').value = w;
+    document.getElementById('resizeHeight').value = Math.max(16, Math.round(w * (origImgObj.height / origImgObj.width)));
+  } else {
+    document.getElementById('resizeWidth').value = w;
+    document.getElementById('resizeHeight').value = h;
+  }
+  processImageResize();
+}
+
+function processImageResize() {
+  if (!origImgObj) return;
+  const w = Math.min(4096, Math.max(16, parseInt(document.getElementById('resizeWidth').value, 10) || origImgObj.width));
+  const h = Math.min(4096, Math.max(16, parseInt(document.getElementById('resizeHeight').value, 10) || origImgObj.height));
+  const quality = Math.min(100, Math.max(10, parseInt(document.getElementById('qualitySlider').value, 10) || 80));
+
+  document.getElementById('resizeWidth').value = w;
+  document.getElementById('resizeHeight').value = h;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(origImgObj, 0, 0, w, h);
+
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    resizedBlob = blob;
+    if (resizedPreviewUrl) URL.revokeObjectURL(resizedPreviewUrl);
+    resizedPreviewUrl = URL.createObjectURL(blob);
+    document.getElementById('imgAfterPreview').src = resizedPreviewUrl;
+    document.getElementById('imgAfterMeta').textContent = `${w} x ${h} px • ${(blob.size / 1024).toFixed(1)} KB`;
+  }, 'image/jpeg', quality / 100);
+}
+
+function downloadResizedImage() {
+  if (!resizedBlob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(resizedBlob);
+  a.download = `OneLife_Resized_${Date.now()}.jpg`;
+  a.click();
+  showToast('फोटो सेव हो गई! (Image Saved)');
+}
+
+async function shareResizedImage() {
+  if (!resizedBlob) return;
+  const file = new File([resizedBlob], `OneLife_Resized_${Date.now()}.jpg`, { type: 'image/jpeg' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'Resized Image - ONE LIFE v5.0' });
+      return;
+    } catch (_) {}
+  }
+  downloadResizedImage();
+  showToast('ब्राउज़र डायरेक्ट शेयर सपोर्ट नहीं करता, फोटो डाउनलोड हो गई है।');
+}
+
+/* =========================================================
+   3. WHATSAPP-STYLE VIDEO CALL UI (Camera + WebRTC Ready)
+   ========================================================= */
+/*
+ * WebRTC Signaling Architecture Placeholder for future P2P server:
+ * class WebRtcSignalingClient {
+ *   connect(url, userId) {}
+ *   sendOffer(targetPhone, sdpOffer) {}
+ *   sendAnswer(targetPhone, sdpAnswer) {}
+ *   sendIceCandidate(targetPhone, candidate) {}
+ *   disconnect() {}
+ * }
+ */
+let vcStream = null;
+let vcFacingMode = 'user';
+let vcMuted = false;
+let vcCallState = 'IDLE'; // IDLE, RINGING, CONNECTED
+let vcTimerInterval = null;
+let vcRingTimeout = null;
+let vcSeconds = 0;
+
+function openVideoCall() {
+  document.getElementById('videoCallOverlay').classList.add('open');
+  startLocalCameraStream();
+}
+
+function closeVideoCall() {
+  stopVcTimers();
+  vcCallState = 'IDLE';
+  updateVcUiState();
+  if (vcStream) {
+    vcStream.getTracks().forEach(t => t.stop());
+    vcStream = null;
+  }
+  document.getElementById('vcLocalVideo').srcObject = null;
+  document.getElementById('videoCallOverlay').classList.remove('open');
+}
+
+async function startLocalCameraStream() {
+  const notice = document.getElementById('vcNoCamNotice');
+  notice.style.display = 'none';
+  if (vcStream) {
+    vcStream.getTracks().forEach(t => t.stop());
+  }
+  try {
+    vcStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: vcFacingMode },
+      audio: true
+    });
+    const videoEl = document.getElementById('vcLocalVideo');
+    videoEl.srcObject = vcStream;
+    videoEl.classList.toggle('mirror', vcFacingMode === 'user');
+    vcStream.getAudioTracks().forEach(t => { t.enabled = !vcMuted; });
+  } catch (err) {
+    notice.style.display = 'block';
+    document.getElementById('vcNoCamMsg').textContent = 'कैमरा/माइक एक्सेस नहीं मिला। कृपया HTTPS पर अनुमति दें।';
+  }
+}
+
+function switchVcCamera() {
+  vcFacingMode = vcFacingMode === 'user' ? 'environment' : 'user';
+  startLocalCameraStream();
+}
+
+function toggleVcMute() {
+  vcMuted = !vcMuted;
+  if (vcStream) {
+    vcStream.getAudioTracks().forEach(t => { t.enabled = !vcMuted; });
+  }
+  const btn = document.getElementById('vcMuteBtn');
+  btn.classList.toggle('muted', vcMuted);
+  btn.textContent = vcMuted ? '🔇' : '🎙️';
+}
+
+function updateVcLabel() {
+  const val = document.getElementById('vcPhoneInput').value.trim();
+  document.getElementById('vcContactName').textContent = val || 'One Life Video Call';
+}
+
+async function pickPhoneContact() {
+  if ('contacts' in navigator && 'ContactsManager' in window) {
+    try {
+      const contacts = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+      if (contacts.length) {
+        const c = contacts[0];
+        const tel = (c.tel && c.tel[0]) || '';
+        const name = (c.name && c.name[0]) || tel;
+        document.getElementById('vcPhoneInput').value = tel;
+        document.getElementById('vcContactName').textContent = name || 'Contact';
+      }
+    } catch (_) {
+      showToast('कॉन्टैक्ट नहीं चुना गया।');
+    }
+  } else {
+    showToast('यह ब्राउज़र Contact Picker सपोर्ट नहीं करता, कृपया नंबर टाइप करें।');
+  }
+}
+
+function toggleVideoCallState() {
+  if (vcCallState === 'IDLE') {
+    const phone = document.getElementById('vcPhoneInput').value.trim();
+    if (!phone) {
+      showToast('कृपया फोन नंबर दर्ज करें।');
+      return;
+    }
+    vcCallState = 'RINGING';
+    updateVcUiState();
+    vcRingTimeout = setTimeout(() => {
+      if (vcCallState === 'RINGING') {
+        vcCallState = 'CONNECTED';
+        vcSeconds = 0;
+        updateVcUiState();
+        vcTimerInterval = setInterval(() => {
+          vcSeconds++;
+          const m = String(Math.floor(vcSeconds / 60)).padStart(2, '0');
+          const s = String(vcSeconds % 60).padStart(2, '0');
+          document.getElementById('vcStatusBadge').textContent = `Connected (Local P2P UI) • ${m}:${s}`;
+        }, 1000);
+      }
+    }, 2400);
+  } else {
+    stopVcTimers();
+    vcCallState = 'IDLE';
+    updateVcUiState();
+  }
+}
+
+function stopVcTimers() {
+  clearTimeout(vcRingTimeout);
+  clearInterval(vcTimerInterval);
+}
+
+function updateVcUiState() {
+  const badge = document.getElementById('vcStatusBadge');
+  const btn = document.getElementById('vcMainActionBtn');
+  const dialRow = document.getElementById('vcDialRow');
+  const phone = document.getElementById('vcPhoneInput').value.trim();
+
+  if (vcCallState === 'IDLE') {
+    badge.textContent = 'Ready • Local Camera Preview (WebRTC Ready)';
+    badge.style.color = '#fff';
+    btn.style.background = '#25D366';
+    btn.innerHTML = '📞 Call';
+    dialRow.style.display = 'flex';
+  } else if (vcCallState === 'RINGING') {
+    badge.textContent = `Ringing ${phone}...`;
+    badge.style.color = '#fff';
+    btn.style.background = '#d32f2f';
+    btn.innerHTML = '📵 End';
+    dialRow.style.display = 'none';
+  } else {
+    badge.textContent = 'Connected (Local P2P UI) • 00:00';
+    badge.style.color = '#25D366';
+    btn.style.background = '#d32f2f';
+    btn.innerHTML = '📵 End';
+    dialRow.style.display = 'none';
+  }
+}
+
+/* =========================================================
+   4. EMERGENCY SOS
+   ========================================================= */
+function loadSosContacts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('onelife_sos_contacts') || '{}');
+    document.getElementById('sosName1').value = saved.n1 || '';
+    document.getElementById('sosPhone1').value = saved.p1 || '';
+    document.getElementById('sosName2').value = saved.n2 || '';
+    document.getElementById('sosPhone2').value = saved.p2 || '';
+  } catch (_) {}
+}
+
+function saveSosContacts() {
+  const data = {
+    n1: document.getElementById('sosName1').value.trim(),
+    p1: document.getElementById('sosPhone1').value.trim(),
+    n2: document.getElementById('sosName2').value.trim(),
+    p2: document.getElementById('sosPhone2').value.trim()
+  };
+  localStorage.setItem('onelife_sos_contacts', JSON.stringify(data));
+  showToast('इमरजेंसी नंबर सेव हो गए! (Saved)');
+}
+
+function triggerSosAlert() {
+  const box = document.getElementById('sosStatusBox');
+  box.style.display = 'block';
+  box.innerHTML = '<strong>📡 GPS लोकेशन प्राप्त की जा रही है...</strong>';
+
+  const sendWithLoc = (lat, lng) => {
+    const p1 = document.getElementById('sosPhone1').value.trim();
+    const p2 = document.getElementById('sosPhone2').value.trim();
+    const n1 = document.getElementById('sosName1').value.trim() || 'Family 1';
+    const n2 = document.getElementById('sosName2').value.trim() || 'Family 2';
+
+    const locLine = (lat !== null && lng !== null)
+      ? `मेरी लाइव लोकेशन: https://maps.google.com/?q=${lat},${lng}`
+      : 'GPS लोकेशन नहीं मिल सकी (कृपया मुझे तुरंत कॉल करें)।';
+
+    const contactsList = [p1 ? `${n1} (${p1})` : '', p2 ? `${n2} (${p2})` : ''].filter(Boolean).join(', ');
+    const msg = `🚨 EMERGENCY SOS ALERT! मुझे तुरंत मदद की आवश्यकता है!\n\n${locLine}${contactsList ? '\nContacts: ' + contactsList : ''}\n\nSent via ONE LIFE v5.0`;
+
+    window._lastSosMsg = msg;
+    const smsRecipients = [p1, p2].filter(Boolean).join(',');
+    const smsHref = `sms:${smsRecipients}?body=${encodeURIComponent(msg)}`;
+
+    box.innerHTML = `
+      <div style="font-size:0.86rem;font-weight:700;color:var(--danger);margin-bottom:8px;">
+        ${lat !== null ? '📍 लोकेशन मिल गई! तुरंत भेजें:' : '⚠️ लोकेशन उपलब्ध नहीं, अलर्ट तैयार है:'}
+      </div>
+      <div class="row">
+        <button class="btn btn-wa" onclick="shareTextUniversal(window._lastSosMsg, true)">📤 WhatsApp</button>
+        <a class="btn btn-outline" href="${smsHref}">💬 SMS App</a>
+      </div>
+      <button class="btn btn-danger btn-block" style="margin-top:8px;" onclick="shareTextUniversal(window._lastSosMsg, false)">📲 Share Sheet</button>
+    `;
+
+    if (navigator.share) {
+      navigator.share({ title: '🚨 EMERGENCY SOS', text: msg }).catch(() => {});
+    }
+  };
+
+  if (!navigator.geolocation) {
+    sendWithLoc(null, null);
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => sendWithLoc(pos.coords.latitude.toFixed(6), pos.coords.longitude.toFixed(6)),
+    () => sendWithLoc(null, null),
+    { enableHighAccuracy: true, timeout: 6500, maximumAge: 10000 }
+  );
+}
+
+/* =========================================================
+   5. TRANSLATOR (46 Languages)
+   ========================================================= */
+const LANGUAGES = [
+  ['hi','Hindi','हिन्दी'],['en','English','English'],['bn','Bengali','বাংলা'],['te','Telugu','తెలుగు'],
+  ['mr','Marathi','मराठी'],['ta','Tamil','தமிழ்'],['gu','Gujarati','ગુજરાતી'],['kn','Kannada','ಕನ್ನಡ'],
+  ['ml','Malayalam','മലയാളം'],['pa','Punjabi','ਪੰਜਾਬੀ'],['or','Odia','ଓଡ଼ିଆ'],['ur','Urdu','اردو'],
+  ['as','Assamese','অসমীয়া'],['ne','Nepali','नेपाली'],['sa','Sanskrit','संस्कृतम्'],['sd','Sindhi','سنڌي'],
+  ['ar','Arabic','العربية'],['zh-CN','Chinese','中文'],['es','Spanish','Español'],['fr','French','Français'],
+  ['de','German','Deutsch'],['ja','Japanese','日本語'],['ko','Korean','한국어'],['ru','Russian','Русский'],
+  ['pt','Portuguese','Português'],['it','Italian','Italiano'],['tr','Turkish','Türkçe'],['id','Indonesian','Bahasa Indonesia'],
+  ['ms','Malay','Bahasa Melayu'],['th','Thai','ไทย'],['vi','Vietnamese','Tiếng Việt'],['nl','Dutch','Nederlands'],
+  ['pl','Polish','Polski'],['sv','Swedish','Svenska'],['el','Greek','Ελληνικά'],['he','Hebrew','עברית'],
+  ['fa','Persian','فارسی'],['sw','Swahili','Kiswahili'],['tl','Filipino','Tagalog'],['uk','Ukrainian','Українська'],
+  ['cs','Czech','Čeština'],['ro','Romanian','Română'],['hu','Hungarian','Magyar'],['fi','Finnish','Suomi'],
+  ['da','Danish','Dansk'],['no','Norwegian','Norsk']
+];
+
+function initTranslatorDropdowns() {
+  const src = document.getElementById('transSource');
+  const tgt = document.getElementById('transTarget');
+  src.innerHTML = `<option value="auto">Auto Detect (स्वतः पहचान)</option>` +
+    LANGUAGES.map(([c, en, nat]) => `<option value="${c}">${en} (${nat})</option>`).join('');
+  tgt.innerHTML = LANGUAGES.map(([c, en, nat]) => `<option value="${c}">${en} (${nat})</option>`).join('');
+  src.value = 'auto';
+  tgt.value = 'hi';
+}
+
+function swapLanguages() {
+  const src = document.getElementById('transSource');
+  const tgt = document.getElementById('transTarget');
+  if (src.value === 'auto') {
+    showToast('Auto-Detect को टारगेट भाषा नहीं बनाया जा सकता।');
+    return;
+  }
+  const tmp = src.value;
+  src.value = tgt.value;
+  tgt.value = tmp;
+}
+
+async function runTranslation() {
+  const text = document.getElementById('transInput').value.trim();
+  if (!text) {
+    showToast('कृपया अनुवाद करने के लिए टेक्स्ट लिखें।');
+    return;
+  }
+  const sl = document.getElementById('transSource').value;
+  const tl = document.getElementById('transTarget').value;
+  const btn = document.getElementById('btnTranslate');
+  btn.disabled = true;
+  btn.textContent = '⏳ अनुवाद हो रहा है...';
+
+  let translated = '';
+  let detected = sl;
+
+  try {
+    const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`);
+    if (res.ok) {
+      const data = await res.json();
+      translated = (data[0] || []).map(part => part[0] || '').join('');
+      if (data[2]) detected = data[2];
+    }
+  } catch (_) {}
+
+  if (!translated) {
+    try {
+      const effSl = sl === 'auto' ? 'en' : sl;
+      const res2 = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(effSl + '|' + tl)}`);
+      if (res2.ok) {
+        const d2 = await res2.json();
+        translated = d2?.responseData?.translatedText || '';
+        detected = effSl;
+      }
+    } catch (_) {}
+  }
+
+  btn.disabled = false;
+  btn.textContent = '🌐 अनुवाद करें / Translate';
+
+  if (!translated) {
+    showToast('अनुवाद विफल: कृपया इंटरनेट कनेक्शन जांचें।');
+    return;
+  }
+
+  const langMeta = LANGUAGES.find(l => l[0] === tl);
+  document.getElementById('transResultLang').textContent = `अनुवाद परिणाम (${langMeta ? langMeta[2] : tl}):`;
+  document.getElementById('transDetected').textContent = `Detected: ${detected}`;
+  document.getElementById('transOutput').textContent = translated;
+  document.getElementById('transResultCard').style.display = 'block';
+}
+
+function speakTranslatedText() {
+  const txt = document.getElementById('transOutput').textContent;
+  const tl = document.getElementById('transTarget').value;
+  if (!txt || !('speechSynthesis' in window)) {
+    showToast('यह ब्राउज़र Voice Speak सपोर्ट नहीं करता।');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(txt);
+  utt.lang = tl;
+  window.speechSynthesis.speak(utt);
+}
+
+/* =========================================================
+   6. AGE CALCULATOR
+   ========================================================= */
+function initAgeCalculator() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('ageTargetInput').value = today;
+  calculateAgeNow();
+}
+
+function calculateAgeNow() {
+  const dobStr = document.getElementById('dobInput').value;
+  const tgtStr = document.getElementById('ageTargetInput').value;
+  if (!dobStr || !tgtStr) return;
+
+  const dob = new Date(dobStr + 'T00:00:00Z');
+  const tgt = new Date(tgtStr + 'T00:00:00Z');
+
+  if (dob > tgt) {
+    document.getElementById('ageYears').textContent = '0';
+    document.getElementById('ageMonths').textContent = '0';
+    document.getElementById('ageDays').textContent = '0';
+    document.getElementById('ageSummaryList').innerHTML = '<div style="color:var(--danger);">जन्मतिथि लक्ष्य तिथि से बाद की नहीं हो सकती।</div>';
+    return;
+  }
+
+  let years = tgt.getUTCFullYear() - dob.getUTCFullYear();
+  let months = tgt.getUTCMonth() - dob.getUTCMonth();
+  let days = tgt.getUTCDate() - dob.getUTCDate();
+
+  if (days < 0) {
+    months -= 1;
+    const prevMonthDays = new Date(Date.UTC(tgt.getUTCFullYear(), tgt.getUTCMonth(), 0)).getUTCDate();
+    days += prevMonthDays;
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const totalDays = Math.floor((tgt - dob) / 86400000);
+  const totalWeeks = Math.floor(totalDays / 7);
+  const totalMonths = years * 12 + months;
+
+  let nextBday = new Date(Date.UTC(tgt.getUTCFullYear(), dob.getUTCMonth(), dob.getUTCDate()));
+  if (nextBday < tgt) nextBday.setUTCFullYear(tgt.getUTCFullYear() + 1);
+  const daysToBday = Math.floor((nextBday - tgt) / 86400000);
+
+  document.getElementById('ageYears').textContent = years;
+  document.getElementById('ageMonths').textContent = months;
+  document.getElementById('ageDays').textContent = days;
+
+  document.getElementById('ageSummaryList').innerHTML = `
+    <div class="row"><span>कुल दिन (Total Days)</span><strong style="text-align:right;color:var(--primary);">${totalDays.toLocaleString()} दिन</strong></div>
+    <div class="row"><span>कुल सप्ताह (Total Weeks)</span><strong style="text-align:right;color:var(--primary);">${totalWeeks.toLocaleString()} सप्ताह</strong></div>
+    <div class="row"><span>कुल महीने (Total Months)</span><strong style="text-align:right;color:var(--primary);">${totalMonths.toLocaleString()} महीने</strong></div>
+    <div class="row"><span>अगला जन्मदिन (Next Birthday)</span><strong style="text-align:right;color:var(--primary);">${daysToBday} दिन शेष</strong></div>
+  `;
+}
+
+/* =========================================================
+   7. APPLICATION WRITER (27 Hindi Templates) & 8. PDF ENGINE
+   ========================================================= */
+const APP_TEMPLATES = [
+  { id: 1, titleHi: '1. स्कूल अवकाश प्रार्थना पत्र (School Leave)', to: 'प्रधानाचार्य महोदय,\n[विद्यालय का नाम],\n[शहर/जिला का नाम]', subject: 'दो दिन के अवकाश हेतु प्रार्थना पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं आपके विद्यालय की कक्षा [कक्षा] का/की छात्र/छात्रा हूँ। आवश्यक घरेलू कार्य / अस्वस्थता के कारण मैं दिनांक [प्रारंभ तिथि] से [समाप्ति तिथि] तक विद्यालय आने में असमर्थ हूँ।\n\nअतः आपसे विनम्र अनुरोध है कि मुझे उक्त दो दिनों का अवकाश प्रदान करने की कृपा करें। आपकी अति कृपा होगी।\n\nसधन्यवाद।\n\nआपका आज्ञाकारी शिष्य/शिष्या\nनाम: [आपका नाम]\nकक्षा: [कक्षा]\nरोल नंबर: [रोल नंबर]\nदिनांक: [आज की तिथि]' },
+  { id: 2, titleHi: '2. फीस माफी आवेदन पत्र (Fee Waiver)', to: 'प्रधानाचार्य महोदय,\n[विद्यालय का नाम],\n[पता]', subject: 'विद्यालय शुल्क (फीस) माफी हेतु प्रार्थना पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं आपके विद्यालय में कक्षा [कक्षा] का नियमित छात्र/छात्रा हूँ। मेरे पिताजी एक साधारण किसान/मजदूर हैं और हमारे परिवार की आर्थिक स्थिति इस समय अत्यंत कमजोर है, जिस कारण वे मेरी विद्यालय फीस जमा करने में असमर्थ हैं।\n\nअतः आपसे निवेदन है कि मेरी आर्थिक स्थिति को देखते हुए मेरी संपूर्ण/आंशिक फीस माफ करने की कृपा करें ताकि मेरी पढ़ाई निरंतर जारी रह सके।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nकक्षा: [कक्षा]\nदिनांक: [तिथि]' },
+  { id: 3, titleHi: '3. टी.सी. (स्थानांतरण प्रमाण पत्र) आवेदन (TC)', to: 'प्रधानाचार्य महोदय,\n[विद्यालय का नाम],\n[शहर/जिला]', subject: 'स्थानांतरण प्रमाण पत्र (T.C.) प्रदान करने हेतु आवेदन।', body: 'महोदय,\n\nसविनय निवेदन है कि मैंने आपके विद्यालय से सत्र [सत्र वर्ष] में कक्षा [कक्षा] उत्तीर्ण कर ली है। अब मेरे पिताजी का स्थानांतरण दूसरे शहर हो जाने / उच्च शिक्षा हेतु मुझे अन्य विद्यालय में प्रवेश लेना है।\n\nअतः आपसे विनम्र अनुरोध है कि मुझे मेरा स्थानांतरण प्रमाण पत्र (T.C.) शीघ्र निर्गत करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nपिता का नाम: [पिता का नाम]\nदिनांक: [तिथि]' },
+  { id: 4, titleHi: '4. बीमारी / मेडिकल अवकाश पत्र (Medical Leave)', to: 'श्रीमान प्रधानाचार्य / कार्यालय प्रमुख,\n[संस्थान का नाम],\n[पता]', subject: 'अस्वस्थता (मेडिकल) के कारण अवकाश हेतु प्रार्थना पत्र।', body: 'महोदय,\n\nनिवेदन है कि मुझे दिनांक [तिथि] से तेज बुखार व शारीरिक कमजोरी होने के कारण डॉक्टर ने पूर्ण विश्राम की सलाह दी है। इस कारण मैं दिनांक [प्रारंभ तिथि] से [समाप्ति तिथि] तक उपस्थित होने में असमर्थ हूँ।\n\nचिकित्सकीय प्रमाण पत्र संलग्न है। कृपया मुझे उपरोक्त अवधि का मेडिकल अवकाश स्वीकृत करें।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 5, titleHi: '5. पुलिस एफ.आई.आर. / गुमशुदगी रिपोर्ट (FIR)', to: 'थाना प्रभारी महोदय,\nथाना [थाना का नाम],\nजिला [जिला का नाम]', subject: 'मोबाइल फोन / महत्वपूर्ण दस्तावेज गुम होने की रिपोर्ट दर्ज करने के संबंध में।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं [आपका नाम], पुत्र/पुत्री श्री [पिता का नाम], निवासी [पूरा पता] का रहने वाला हूँ। दिनांक [घटना की तिथि] को समय लगभग [समय] बजे [स्थान] के पास मेरा [गुम हुई वस्तु / मोबाइल / दस्तावेज] कहीं गिरकर गुम हो गया है।\n\nकाफी खोजबीन करने पर भी वह नहीं मिला। अतः आपसे अनुरोध है कि मेरी रिपोर्ट दर्ज कर मुझे इसकी एक प्रमाणित प्रति प्रदान करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nमोबाइल नं.: [मोबाइल नंबर]\nदिनांक: [तिथि]' },
+  { id: 6, titleHi: '6. जाति प्रमाण पत्र आवेदन (Caste Certificate)', to: 'तहसीलदार महोदय,\nतहसील [तहसील का नाम],\nजिला [जिला का नाम]', subject: 'जाति प्रमाण पत्र बनवाने हेतु आवेदन पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं [आपका नाम], पुत्र/पुत्री श्री [पिता का नाम], ग्राम/मोहल्ला [पता] का स्थायी निवासी हूँ। मैं [जाति का नाम] जाति से संबंध रखता/रखती हूँ।\n\nमुझे सरकारी योजनाओं / शैक्षणिक प्रवेश हेतु जाति प्रमाण पत्र की आवश्यकता है। आधार कार्ड व स्व-घोषणा पत्र संलग्न है। कृपया मेरा जाति प्रमाण पत्र जारी करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nमोबाइल: [मोबाइल नंबर]\nदिनांक: [तिथि]' },
+  { id: 7, titleHi: '7. मूल निवास प्रमाण पत्र आवेदन (Domicile)', to: 'तहसीलदार महोदय,\nतहसील [तहसील का नाम],\nजिला [जिला का नाम]', subject: 'मूल निवास प्रमाण पत्र जारी करने हेतु आवेदन।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं [आपका नाम], पुत्र/पुत्री श्री [पिता का नाम], ग्राम/वार्ड [पता] का जन्म से / पिछले [वर्ष] वर्षों से स्थायी निवासी हूँ।\n\nमुझे शासकीय कार्य एवं शैक्षणिक प्रवेश हेतु मूल निवास प्रमाण पत्र की आवश्यकता है। कृपया मुझे मूल निवास प्रमाण पत्र निर्गत करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nपता: [पता]\nदिनांक: [तिथि]' },
+  { id: 8, titleHi: '8. आय प्रमाण पत्र आवेदन (Income Certificate)', to: 'तहसीलदार महोदय,\nतहसील [तहसील का नाम],\nजिला [जिला का नाम]', subject: 'वार्षिक आय प्रमाण पत्र बनवाने हेतु आवेदन पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं [आपका नाम], पुत्र/पुत्री [पिता का नाम], निवासी [पूरा पता] का रहने वाला हूँ। मेरे परिवार की सभी स्रोतों से कुल वार्षिक आय लगभग ₹[राशि] है।\n\nमुझे छात्रवृत्ति / सरकारी योजना के आवेदन हेतु आय प्रमाण पत्र की आवश्यकता है। कृपया मेरा आय प्रमाण पत्र जारी करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 9, titleHi: '9. बिजली बिल / मीटर शिकायत पत्र (Electricity)', to: 'सहायक अभियंता / एस.डी.ओ. महोदय,\nविद्युत वितरण खंड [क्षेत्र],\nजिला [जिला का नाम]', subject: 'त्रुटिपूर्ण बिजली बिल सुधार / मीटर खराबी के संबंध में शिकायती पत्र।', body: 'महोदय,\n\nनिवेदन है कि मेरे घर पर घरेलू विद्युत कनेक्शन संख्या [कनेक्शन नंबर] लगा हुआ है। पिछले माह मेरा बिजली बिल सामान्य से बहुत अधिक ₹[राशि] का प्राप्त हुआ है / मीटर में तकनीकी खराबी आ गई है।\n\nकृपया मेरे विद्युत मीटर की जांच करवाकर वास्तविक रीडिंग के अनुसार बिजली बिल संशोधित करने की कृपा करें।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nकनेक्शन सं.: [कनेक्शन नंबर]\nदिनांक: [तिथि]' },
+  { id: 10, titleHi: '10. एस.डी.एम. को राहत / सहायता पत्र (SDM Relief)', to: 'उप जिलाधिकारी (S.D.M.) महोदय,\nतहसील [तहसील का नाम],\nजिला [जिला का नाम]', subject: 'प्राकृतिक आपदा / आर्थिक सहायता राहत प्रदान करने हेतु आवेदन पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं [आपका नाम], निवासी [पता] एक गरीब परिवार से हूँ। दिनांक [तिथि] को [घटना का कारण] के कारण मेरे मकान/फसल/परिवार को भारी नुकसान हुआ है।\n\nअतः आपसे निवेदन है कि क्षति का आकलन कराकर मुझे शासन की ओर से उचित राहत सहायता राशि दिलाने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nमोबाइल: [मोबाइल नंबर]\nदिनांक: [तिथि]' },
+  { id: 11, titleHi: '11. बैंक के.वाई.सी. (KYC) अपडेट पत्र (Bank KYC)', to: 'शाखा प्रबंधक महोदय,\n[बैंक का नाम],\nशाखा [शाखा का नाम]', subject: 'बैंक खाते का के.वाई.सी. (KYC) अपडेट कराने हेतु आवेदन पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मेरा आपकी शाखा में बचत खाता संख्या [खाता संख्या] है। समयावधि पूर्ण होने के कारण मेरे खाते की KYC अपडेट किया जाना आवश्यक है।\n\nइस पत्र के साथ मैं अपना आधार कार्ड, पैन कार्ड एवं फोटो संलग्न कर रहा/रही हूँ। कृपया मेरे खाते की KYC अपडेट करने की कृपा करें।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nखाता संख्या: [खाता संख्या]\nदिनांक: [तिथि]' },
+  { id: 12, titleHi: '12. नौकरी हेतु आवेदन पत्र (Job Application)', to: 'श्रीमान प्रबंधक / एच.आर. महोदय,\n[कंपनी/संस्था का नाम],\n[शहर का नाम]', subject: '[पद का नाम] पद पर नियुक्ति हेतु आवेदन पत्र।', body: 'महोदय,\n\nमुझे [स्रोत/विज्ञापन] के माध्यम से ज्ञात हुआ कि आपकी प्रतिष्ठित संस्था में [पद का नाम] का पद रिक्त है। मैं अपनी शैक्षणिक योग्यता [डिग्री] एवं [अनुभव] वर्षों के कार्य अनुभव के साथ इस पद के लिए आवेदन प्रस्तुत कर रहा/रही हूँ।\n\nमेरा बायोडाटा (Resume) संलग्न है। अवसर मिलने पर मैं पूर्ण निष्ठा से कार्य करूँगा/करूँगी।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nमोबाइल: [मोबाइल नंबर]\nदिनांक: [तिथि]' },
+  { id: 13, titleHi: '13. वृद्धावस्था / विधवा पेंशन आवेदन (Pension)', to: 'जिला समाज कल्याण अधिकारी महोदय,\nजिला [जिला का नाम]', subject: '[वृद्धावस्था / विधवा / दिव्यांग] पेंशन स्वीकृत करने हेतु आवेदन।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं [आपका नाम], उम्र [उम्र] वर्ष, निवासी [पूरा पता] का रहने वाला/वाली हूँ। मेरी आय का कोई स्थायी स्रोत नहीं है और मैं सरकारी पेंशन सहायता का पात्र हूँ।\n\nआवश्यक दस्तावेज (आधार, बैंक पासबुक, आय प्रमाण पत्र) संलग्न हैं। कृपया मुझे प्रतिमाह मिलने वाली पेंशन योजना का लाभ प्रदान करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 14, titleHi: '14. नया बैंक खाता खोलने हेतु पत्र (New Bank Account)', to: 'शाखा प्रबंधक महोदय,\n[बैंक का नाम],\nशाखा [शाखा का नाम]', subject: 'नया बचत खाता खोलने हेतु आवेदन पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं [आपका नाम], निवासी [पता], आपकी बैंक शाखा में एक नया बचत खाता (Saving Account) खुलवाना चाहता/चाहती हूँ।\n\nआधार कार्ड, पैन कार्ड एवं दो फोटो संलग्न किए गए हैं। कृपया मेरा नया खाता शीघ्र खोलने की कृपा करें।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nमोबाइल: [मोबाइल नंबर]\nदिनांक: [तिथि]' },
+  { id: 15, titleHi: '15. एटीएम कार्ड / चेक बुक हेतु आवेदन (ATM / Cheque)', to: 'शाखा प्रबंधक महोदय,\n[बैंक का नाम],\nशाखा [शाखा का नाम]', subject: 'नया एटीएम (ATM) कार्ड / चेक बुक जारी करने हेतु आवेदन।', body: 'महोदय,\n\nनिवेदन है कि मेरा आपकी शाखा में खाता संख्या [खाता संख्या] है। मुझे बैंकिंग लेन-देन हेतु नए एटीएम कार्ड / चेक बुक की आवश्यकता है।\n\nकृपया मेरे पते पर नया एटीएम कार्ड / चेक बुक जारी करने की कृपा करें।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nखाता संख्या: [खाता संख्या]\nदिनांक: [तिथि]' },
+  { id: 16, titleHi: '16. चरित्र प्रमाण पत्र आवेदन (Character Certificate)', to: 'प्रधानाचार्य महोदय,\n[विद्यालय/महाविद्यालय का नाम],\n[पता]', subject: 'चरित्र प्रमाण पत्र (Character Certificate) प्रदान करने हेतु आवेदन।', body: 'महोदय,\n\nसविनय निवेदन है कि मैंने आपके संस्थान से सत्र [वर्ष] में [कक्षा/डिग्री] की परीक्षा उत्तीर्ण की है। मुझे आगे के प्रवेश / नौकरी सत्यापन हेतु चरित्र प्रमाण पत्र की आवश्यकता है।\n\nकृपया मुझे चरित्र प्रमाण पत्र निर्गत करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nरोल नंबर: [रोल नंबर]\nदिनांक: [तिथि]' },
+  { id: 17, titleHi: '17. राशन कार्ड सुधार / नाम जोड़ने हेतु पत्र (Ration Card)', to: 'जिला पूर्ति अधिकारी महोदय,\nतहसील [तहसील], जिला [जिला]', subject: 'राशन कार्ड में परिवार के सदस्य का नाम जोड़ने / सुधार हेतु आवेदन।', body: 'महोदय,\n\nनिवेदन है कि मेरा राशन कार्ड संख्या [राशन कार्ड नंबर] है। मेरे परिवार के सदस्य [सदस्य का नाम], आधार नंबर [आधार संख्या] का नाम राशन कार्ड में जुड़वाना / संशोधित करवाना है।\n\nकृपया आवश्यक संशोधन करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [मुखिया का नाम]\nपता: [पता]\nदिनांक: [तिथि]' },
+  { id: 18, titleHi: '18. पेयजल समस्या / नल कनेक्शन पत्र (Water Supply)', to: 'अधिशासी अभियंता महोदय,\nजल संस्थान / जल निगम,\n[शहर का नाम]', subject: 'मोहल्ले में पेयजल आपूर्ति बाधित होने के संबंध में शिकायत।', body: 'महोदय,\n\nहमारे मोहल्ले/वार्ड [वार्ड का नाम] में पिछले [दिनों] दिनों से पेयजल की गंभीर समस्या है। पाइपलाइन क्षतिग्रस्त होने के कारण घरों में पानी की आपूर्ति बंद है।\n\nकृपया शीघ्र पाइपलाइन की मरम्मत कराकर स्वच्छ पेयजल आपूर्ति बहाल कराने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 19, titleHi: '19. नगर निगम सफाई / सड़क मरम्मत पत्र (Municipal)', to: 'नगर आयुक्त / ग्राम प्रधान महोदय,\nनगर निगम / ग्राम पंचायत [नाम]', subject: 'वार्ड में साफ-सफाई एवं नाली/सड़क मरम्मत कराने के संबंध में।', body: 'महोदय,\n\nहमारे क्षेत्र [मोहल्ला/सड़क] में काफी समय से नालियों की सफाई नहीं हुई है तथा सड़क पर गहरे गड्ढे बन गए हैं, जिससे बीमारियां फैलने का खतरा है।\n\nजनहित में शीघ्र सफाई एवं सड़क की मरम्मत कराने की कृपा करें।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 20, titleHi: '20. छात्रवृत्ति (Scholarship) आवेदन पत्र', to: 'प्रधानाचार्य / छात्रवृत्ति प्रभारी महोदय,\n[संस्थान का नाम]', subject: 'छात्रवृत्ति फॉर्म सत्यापित कर अग्रसारित करने हेतु प्रार्थना पत्र।', body: 'महोदय,\n\nसविनय निवेदन है कि मैं आपके संस्थान में कक्षा/कोर्स [विवरण] का नियमित छात्र/छात्रा हूँ। मैंने छात्रवृत्ति योजना हेतु ऑनलाइन आवेदन किया है।\n\nसमस्त दस्तावेज संलग्न हैं। कृपया मेरे फॉर्म को सत्यापित कर आगे अग्रसारित करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nपंजीयन सं.: [संख्या]\nदिनांक: [तिथि]' },
+  { id: 21, titleHi: '21. पुलिस सत्यापन अनुरोध पत्र (Police Verification)', to: 'थाना प्रभारी महोदय,\nथाना [थाना का नाम],\nजिला [जिला का नाम]', subject: 'चरित्र / पुलिस सत्यापन प्रमाण पत्र निर्गत करने हेतु आवेदन।', body: 'महोदय,\n\nनिवेदन है कि मैं [आपका नाम], निवासी [पूरा पता] का स्थायी निवासी हूँ। मुझे [पासपोर्ट / नौकरी] हेतु पुलिस चरित्र सत्यापन की आवश्यकता है।\n\nआधार कार्ड व निवास प्रमाण पत्र संलग्न है। कृपया पुलिस सत्यापन रिपोर्ट जारी करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 22, titleHi: '22. खोई हुई सिम बंद कराने हेतु पत्र (Lost SIM)', to: 'प्रबंधक महोदय,\n[टेलीकॉम कंपनी - Jio/Airtel/VI/BSNL]', subject: 'मोबाइल सिम कार्ड खो जाने पर नंबर बंद करने एवं नई सिम देने हेतु।', body: 'महोदय,\n\nमेरा मोबाइल नंबर [मोबाइल नंबर] दिनांक [तिथि] को फोन सहित कहीं खो गया है।\n\nसुरक्षा की दृष्टि से इस सिम कार्ड को तुरंत बंद करें तथा आधार सत्यापन के आधार पर इसी नंबर की नई सिम जारी करने की कृपा करें।\n\nसधन्यवाद।\n\nभवदीय\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 23, titleHi: '23. किरायेदार पुलिस सत्यापन पत्र (Tenant Verification)', to: 'थाना प्रभारी महोदय,\nथाना [थाना का नाम],\nजिला [जिला का नाम]', subject: 'किरायेदार के पुलिस सत्यापन के संबंध में सूचना पत्र।', body: 'महोदय,\n\nनिवेदन है कि मैंने अपने मकान पता [मकान पता] में श्री [किरायेदार का नाम], स्थायी पता [पता], मोबाइल [नंबर] को किराये पर कमरा दिया है।\n\nकिरायेदार के आधार कार्ड की प्रति संलग्न है। कृपया सत्यापन अपने अभिलेख में दर्ज करें।\n\nसधन्यवाद।\n\nभवदीय\nमकान मालिक: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 24, titleHi: '24. फसल नुकसान / मुआवजा आवेदन पत्र (Compensation)', to: 'जिलाधिकारी / तहसीलदार महोदय,\nजिला [जिला का नाम]', subject: 'अतिवृष्टि / ओलावृष्टि से नष्ट हुई फसल के मुआवजे हेतु आवेदन।', body: 'महोदय,\n\nमैं ग्राम [ग्राम] का किसान हूँ। मेरी भूमि गाटा संख्या [संख्या] में बोई गई [फसल] की फसल भारी बारिश/ओलावृष्टि से नष्ट हो गई है।\n\nकृपया सर्वेक्षण कराकर मुझे फसल बीमा / आपदा राहत मुआवजा दिलाने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 25, titleHi: '25. आधार कार्ड सुधार अनुरोध (Aadhaar Correction)', to: 'केंद्र प्रभारी महोदय,\nआधार सेवा केंद्र,\n[शहर/जिला]', subject: 'आधार कार्ड में [पता / नाम / जन्मतिथि] संशोधन हेतु आवेदन।', body: 'महोदय,\n\nमेरे आधार कार्ड संख्या [अंतिम 4 अंक XXXX] में मेरा [पता/नाम] त्रुटिपूर्ण अंकित है। इसे वैध दस्तावेज [दस्तावेज नाम] के अनुसार सही कराना है।\n\nकृपया बायोमेट्रिक प्रक्रिया पूर्ण कर आधार अपडेट करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 26, titleHi: '26. जन्म प्रमाण पत्र हेतु आवेदन (Birth Certificate)', to: 'रजिस्ट्रार (जन्म एवं मृत्यु) महोदय,\nनगर पालिका / ग्राम पंचायत [नाम]', subject: 'जन्म प्रमाण पत्र जारी करने हेतु आवेदन पत्र।', body: 'महोदय,\n\nमेरे पुत्र/पुत्री [बच्चे का नाम] का जन्म दिनांक [जन्म तिथि] को [स्थान] में हुआ था। माता का नाम [माता] एवं पिता का नाम [पिता] है।\n\nअस्पताल पर्ची व पहचान पत्र संलग्न हैं। कृपया जन्म प्रमाण पत्र जारी करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' },
+  { id: 27, titleHi: '27. मृत्यु प्रमाण पत्र हेतु आवेदन (Death Certificate)', to: 'रजिस्ट्रार (जन्म एवं मृत्यु) महोदय,\nनगर निगम / ग्राम पंचायत [नाम]', subject: 'मृत्यु प्रमाण पत्र जारी करने हेतु आवेदन पत्र।', body: 'महोदय,\n\nमेरे [संबंध] स्व. श्री/श्रीमती [मृतक का नाम], निवासी [पता] का देहांत दिनांक [तिथि] को [स्थान] में हो गया है।\n\nसंबंधित प्रमाण पत्र संलग्न हैं। कृपया उनका मृत्यु प्रमाण पत्र जारी करने की कृपा करें।\n\nसधन्यवाद।\n\nप्रार्थी\nनाम: [आपका नाम]\nदिनांक: [तिथि]' }
+];
+
+function initAppTemplates() {
+  const sel = document.getElementById('appTemplateSelect');
+  sel.innerHTML = APP_TEMPLATES.map((t, i) => `<option value="${i}">${t.titleHi}</option>`).join('');
+  onTemplateSelected();
+}
+
+function onTemplateSelected() {
+  const idx = parseInt(document.getElementById('appTemplateSelect').value, 10) || 0;
+  const tpl = APP_TEMPLATES[idx];
+  document.getElementById('appTo').value = tpl.to;
+  document.getElementById('appSubject').value = tpl.subject;
+  document.getElementById('appBody').value = tpl.body;
+}
+
+function exportAppWriterPdf(shareAfter) {
+  const idx = parseInt(document.getElementById('appTemplateSelect').value, 10) || 0;
+  const tpl = APP_TEMPLATES[idx];
+  const to = document.getElementById('appTo').value.trim();
+  const subj = document.getElementById('appSubject').value.trim();
+  const body = document.getElementById('appBody').value.trim();
+
+  const fullText = `${to ? 'सेवा में,\n' + to + '\n\n' : ''}${subj ? 'विषय: ' + subj + '\n\n' : ''}${body}`;
+  generateHindiSafePdf(`Application_${tpl.id}.pdf`, tpl.titleHi, fullText, shareAfter);
+}
+
+function toggleWriterPreview() {
+  const card = document.getElementById('writerPreviewCard');
+  const title = document.getElementById('writerTitle').value.trim() || '(बिना शीर्षक / Untitled)';
+  const body = document.getElementById('writerContent').value.trim() || 'कोई सामग्री नहीं लिखी गई है।';
+  document.getElementById('writerPreviewTitle').textContent = title;
+  document.getElementById('writerPreviewBody').textContent = body;
+  card.style.display = card.style.display === 'none' ? 'block' : 'none';
+}
+
+function exportWriterPdf(shareAfter) {
+  const title = document.getElementById('writerTitle').value.trim() || 'ONE LIFE Document';
+  const body = document.getElementById('writerContent').value.trim();
+  if (!body && title === 'ONE LIFE Document') {
+    showToast('कृपया शीर्षक या सामग्री लिखें।');
+    return;
+  }
+  generateHindiSafePdf('OneLife_Document.pdf', title, body, shareAfter);
+}
+
+/**
+ * Renders Hindi Devanagari text cleanly onto A4-proportioned HTML5 Canvas pages
+ * and bundles them into a real downloadable/shareable PDF via jsPDF CDN.
+ */
+async function generateHindiSafePdf(fileName, headerTitle, bodyText, shareAfter) {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    document.getElementById('printArea').textContent = `${headerTitle}\n${'='.repeat(40)}\n\n${bodyText}`;
+    window.print();
+    return;
+  }
+
+  showToast('PDF तैयार हो रही है...');
+  const pageW = 1240; // ~150 DPI A4
+  const pageH = 1754;
+  const marginX = 96;
+  const marginTop = 96;
+  const marginBottom = 96;
+  const maxWidth = pageW - marginX * 2;
+  const fontBody = '28px "Noto Sans Devanagari", "Inter", sans-serif';
+  const fontTitle = 'bold 34px "Noto Sans Devanagari", "Inter", sans-serif';
+  const lineHeight = 44;
+
+  // Word-wrap lines using an offscreen canvas
+  const measureCanvas = document.createElement('canvas');
+  const mCtx = measureCanvas.getContext('2d');
+  mCtx.font = fontBody;
+
+  const wrappedLines = [];
+  const paragraphs = bodyText.split('\n');
+  for (const para of paragraphs) {
+    if (!para.trim()) {
+      wrappedLines.push('');
+      continue;
+    }
+    const words = para.split(' ');
+    let currentLine = '';
+    for (const word of words) {
+      const test = currentLine ? currentLine + ' ' + word : word;
+      if (mCtx.measureText(test).width > maxWidth && currentLine) {
+        wrappedLines.push(currentLine);
+        currentLine = word;
+      } else {
+        currentLine = test;
+      }
+    }
+    if (currentLine) wrappedLines.push(currentLine);
+  }
+
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+  const pdfW = pdf.internal.pageSize.getWidth();
+  const pdfH = pdf.internal.pageSize.getHeight();
+
+  let lineIdx = 0;
+  let pageNum = 1;
+
+  while (lineIdx < wrappedLines.length || pageNum === 1) {
+    const canvas = document.createElement('canvas');
+    canvas.width = pageW;
+    canvas.height = pageH;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, pageW, pageH);
+
+    let y = marginTop;
+
+    if (pageNum === 1 && headerTitle) {
+      ctx.font = fontTitle;
+      ctx.fillStyle = '#008069';
+      ctx.fillText(headerTitle, marginX, y);
+      y += 22;
+      ctx.strokeStyle = '#008069';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(marginX, y);
+      ctx.lineTo(pageW - marginX, y);
+      ctx.stroke();
+      y += 52;
+    }
+
+    ctx.font = fontBody;
+    ctx.fillStyle = '#1B2421';
+
+    while (lineIdx < wrappedLines.length && y < pageH - marginBottom) {
+      ctx.fillText(wrappedLines[lineIdx], marginX, y);
+      y += lineHeight;
+      lineIdx++;
+    }
+
+    // Footer
+    ctx.font = '20px "Inter", sans-serif';
+    ctx.fillStyle = '#777777';
+    ctx.fillText(`Generated by ONE LIFE v5.0  |  Page ${pageNum}`, marginX, pageH - 42);
+
+    const imgData = canvas.toDataURL('image/jpeg', 0.92);
+    if (pageNum > 1) pdf.addPage();
+    pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, pdfH);
+
+    pageNum++;
+    if (lineIdx >= wrappedLines.length) break;
+  }
+
+  if (shareAfter && navigator.canShare) {
+    const pdfBlob = pdf.output('blob');
+    const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+    if (navigator.canShare({ files: [pdfFile] })) {
+      try {
+        await navigator.share({ files: [pdfFile], title: headerTitle });
+        return;
+      } catch (_) {}
+    }
+  }
+
+  pdf.save(fileName);
+  showToast('PDF डाउनलोड हो गई! (PDF Saved)');
+}
+
+/* =========================================================
+   9. TASK / NOTE (localStorage)
+   ========================================================= */
+function getStoredTasks() {
+  try { return JSON.parse(localStorage.getItem('onelife_tasks_v5') || '[]'); }
+  catch (_) { return []; }
+}
+
+function saveStoredTasks(list) {
+  localStorage.setItem('onelife_tasks_v5', JSON.stringify(list));
+  renderTasks();
+}
+
+function addNewTask() {
+  const titleEl = document.getElementById('taskTitle');
+  const descEl = document.getElementById('taskDesc');
+  const title = titleEl.value.trim();
+  if (!title) {
+    showToast('कृपया कार्य का शीर्षक लिखें।');
+    return;
+  }
+  const tasks = getStoredTasks();
+  tasks.unshift({ id: Date.now(), title, desc: descEl.value.trim(), done: false });
+  titleEl.value = '';
+  descEl.value = '';
+  saveStoredTasks(tasks);
+}
+
+function toggleTaskDone(id) {
+  const tasks = getStoredTasks().map(t => t.id === id ? { ...t, done: !t.done } : t);
+  saveStoredTasks(tasks);
+}
+
+function deleteTask(id) {
+  const tasks = getStoredTasks().filter(t => t.id !== id);
+  saveStoredTasks(tasks);
+}
+
+function renderTasks() {
+  const container = document.getElementById('tasksContainer');
+  const tasks = getStoredTasks();
+  if (!tasks.length) {
+    container.innerHTML = `<div class="card" style="color:var(--text-muted);text-align:center;">अभी कोई कार्य या नोट सेव नहीं है। ऊपर से नया नोट जोड़ें।</div>`;
+    return;
+  }
+  container.innerHTML = tasks.map(t => `
+    <div class="task-item">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone(${t.id})" />
+      <div style="flex:1;">
+        <div class="task-text ${t.done ? 'done' : ''}" style="font-weight:700;">${escapeHtml(t.title)}</div>
+        ${t.desc ? `<div style="font-size:0.83rem;color:var(--text-muted);">${escapeHtml(t.desc)}</div>` : ''}
+      </div>
+      <button class="btn" style="background:transparent;color:var(--danger);padding:6px 10px;" onclick="deleteTask(${t.id})">🗑️</button>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   10. SAFETY GUIDE
+   ========================================================= */
+function renderSafetyGuide() {
+  const items = [
+    {
+      hi: 'साइबर फ्रॉड से बचाव (Cyber Fraud Safety)',
+      en: 'Cyber Fraud Helpline: 1930',
+      tel: '1930',
+      tips: [
+        'यदि ऑनलाइन ठगी हो जाए तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।',
+        'अजनबी के भेजे शॉर्ट लिंक (bit.ly, tinyurl) या .APK फाइल पर क्लिक न करें।',
+        'KYC अपडेट, बिजली बिल कटने या लॉटरी जीतने वाले फर्जी कॉल/SMS से सावधान रहें।',
+        'पैसे लेने के लिए कभी UPI PIN नहीं डालना होता है—पिन डालने पर पैसे कटते हैं।'
+      ]
+    },
+    {
+      hi: 'OTP और बैंक सुरक्षा (OTP & Banking Safety)',
+      en: 'Never Share OTP / PIN / CVV',
+      tel: null,
+      tips: [
+        'कभी भी किसी के साथ OTP, ATM PIN, CVV या पासवर्ड शेयर न करें।',
+        'कोई भी बैंक अधिकारी, RBI या पुलिस फोन पर OTP नहीं मांगता।',
+        'अज्ञात कॉल पर स्क्रीन शेयरिंग ऐप (AnyDesk, TeamViewer) इंस्टॉल न करें।'
+      ]
+    },
+    {
+      hi: 'महिला सुरक्षा (Women Helpline)',
+      en: 'Women Helpline: 1091 / 181',
+      tel: '1091',
+      tips: [
+        'संकट की स्थिति में तुरंत 1091 या 181 पर कॉल करें।',
+        'अकेले यात्रा करते समय अपनी लाइव लोकेशन परिवार के सदस्यों से शेयर रखें।',
+        'One Life के SOS बटन में परिवार के 2 नंबर सेव रखें।'
+      ]
+    },
+    {
+      hi: 'चाइल्ड हेल्पलाइन (Child Helpline)',
+      en: 'Childline India: 1098',
+      tel: '1098',
+      tips: [
+        'संकट में फंसे किसी भी बच्चे की मदद के लिए 24x7 नंबर 1098 पर कॉल करें।',
+        'बच्चों को माता-पिता का मोबाइल नंबर और घर का पता याद कराएं।'
+      ]
+    },
+    {
+      hi: 'आपातकालीन सेवाएं (Emergency Services)',
+      en: 'National Emergency: 112',
+      tel: '112',
+      tips: [
+        'पुलिस, एम्बुलेंस या बड़ी आपात स्थिति में एकल नंबर 112 डायल करें।',
+        'मेडिकल एम्बुलेंस के लिए 108 और फायर ब्रिगेड के लिए 101 पर कॉल करें।'
+      ]
+    }
+  ];
+
+  document.getElementById('safetyGuideList').innerHTML = items.map(c => `
+    <div class="card">
+      <div style="font-weight:800;font-size:1rem;">🛡️ ${c.hi}</div>
+      <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:8px;">${c.en}</div>
+      <ul style="margin:0;padding-left:18px;font-size:0.88rem;display:grid;gap:5px;">
+        ${c.tips.map(t => `<li>${t}</li>`).join('')}
+      </ul>
+      ${c.tel ? `<a href="tel:${c.tel}" class="btn btn-primary btn-block" style="margin-top:12px;">📞 हेल्पलाइन कॉल करें: ${c.tel}</a>` : ''}
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   11. PHOTO / VIDEO SHARE
+   ========================================================= */
+let pickedMediaFile = null;
+let pickedMediaUrl = null;
+
+function handleMediaSharePick(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  pickedMediaFile = file;
+  if (pickedMediaUrl) URL.revokeObjectURL(pickedMediaUrl);
+  pickedMediaUrl = URL.createObjectURL(file);
+
+  const box = document.getElementById('mediaSharePreviewBox');
+  if (file.type.startsWith('video/')) {
+    box.innerHTML = `<video src="${pickedMediaUrl}" controls style="width:100%;max-height:240px;border-radius:12px;background:#000;"></video>`;
+  } else {
+    box.innerHTML = `<img src="${pickedMediaUrl}" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#fff;" alt="Preview" />`;
+  }
+
+  document.getElementById('mediaShareMeta').innerHTML = `
+    <div><strong>नाम (Name):</strong> ${escapeHtml(file.name)}</div>
+    <div><strong>प्रकार (Type):</strong> ${escapeHtml(file.type || 'Unknown')}</div>
+    <div><strong>आकार (Size):</strong> ${(file.size / 1024).toFixed(1)} KB</div>
+  `;
+  document.getElementById('mediaShareCard').style.display = 'block';
+}
+
+async function sharePickedMedia() {
+  if (!pickedMediaFile) return;
+  if (navigator.canShare && navigator.canShare({ files: [pickedMediaFile] })) {
+    try {
+      await navigator.share({
+        files: [pickedMediaFile],
+        title: pickedMediaFile.name,
+        text: 'Shared via ONE LIFE v5.0'
+      });
+      return;
+    } catch (_) {}
+  }
+  showToast('यह ब्राउज़र डायरेक्ट मीडिया फाइल शेयर सपोर्ट नहीं करता, Save करके WhatsApp से भेजें।');
+}
+
+function downloadPickedMedia() {
+  if (!pickedMediaFile || !pickedMediaUrl) return;
+  const a = document.createElement('a');
+  a.href = pickedMediaUrl;
+  a.download = pickedMediaFile.name;
+  a.click();
+}
+
+/* =========================================================
+   BOOT APP
+   ========================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  loadSosContacts();
+  initTranslatorDropdowns();
+  initAgeCalculator();
+  initAppTemplates();
+  renderTasks();
+  renderSafetyGuide();
+});
+</script>
+</body>
+</html>
+```
+
